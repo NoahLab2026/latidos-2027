@@ -3,30 +3,53 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#061332">
-<meta name="description" content="Un pequeño viaje para despedir el año y recibir el 2027 con buenas vibras. Un regalo de Noé.">
+<meta name="theme-color" content="#07142d">
+<meta name="description" content="Un pequeño latido para recibir el 2027. Un regalo de Noé Mejía.">
 <meta property="og:title" content="LATIDOS · Feliz 2027">
-<meta property="og:description" content="Un pequeño viaje de Año Nuevo. Un regalo para ti, de Noé.">
-<title>LATIDOS · 2027</title>
+<meta property="og:description" content="Un pequeño regalo de Año Nuevo, de corazón a corazón. Con aprecio, Noé Mejía.">
+<meta property="og:image" content="https://noahlab2026.github.io/latidos-2027/paisaje.webp">
+<title>LATIDOS · 2027 · Noé Mejía</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
-<main class="experience" id="experience">
-  <div class="scene" id="scene" aria-hidden="true"></div>
-  <div class="scene-shade" aria-hidden="true"></div>
-  <canvas id="ambient" aria-hidden="true"></canvas>
-  <div class="topbar">
-    <button class="icon-btn" id="home" aria-label="Volver al sendero" hidden><span aria-hidden="true">‹</span></button>
-    <div class="progress" id="progress" aria-label="Progreso" hidden></div>
-    <button class="icon-btn audio" id="sound" aria-label="Silenciar audio" title="Audio"><span id="soundGlyph" aria-hidden="true">♪</span></button>
-  </div>
-  <section id="screen" class="screen" aria-live="polite"></section>
-  <canvas id="effects" aria-hidden="true"></canvas>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <footer id="footer">Hecho con el corazón · NoahLabs</footer>
+<div class="scene" aria-hidden="true"></div>
+<canvas id="fireworks" aria-hidden="true"></canvas>
+<main id="experience">
+  <header>
+    <button id="sound" type="button" class="sound" aria-label="Activar sonido"><span id="sound-icon" aria-hidden="true">♪</span><span id="sound-label">Activar sonido</span></button>
+  </header>
+  <section class="intro" id="intro" aria-label="Un latido para el 2027">
+    <div class="wordmark">LATIDOS</div>
+    <div class="year">2027</div>
+    <p class="lead">Un nuevo año. Un millón de razones para sonreír.</p>
+    <button type="button" id="heart" class="heart" aria-label="Toca el corazón para recibir tu felicitación">
+      <canvas id="heart-art" aria-hidden="true"></canvas>
+      <span class="heart-center" aria-hidden="true">♡</span>
+    </button>
+    <p class="hint" id="hint">Toca el corazón</p>
+    <p class="personal">Un pequeño regalo para ti.</p>
+  </section>
+  <section class="closing" id="closing" aria-label="Felicitación de Año Nuevo" hidden>
+    <div class="new-year">2027</div>
+    <article class="letter">
+      <div class="letter-heart" aria-hidden="true">♡</div>
+      <h1>¡Feliz Año Nuevo!</h1>
+      <p>Que este nuevo año te regale salud, paz, muchas risas y momentos que jamás olvides.</p>
+      <p>Que la vida te sorprenda bonito, que tus sueños encuentren su camino y que nunca te falten motivos para celebrar.</p>
+      <p>Gracias por coincidir conmigo en esta vida.</p>
+      <div class="signature">Con aprecio,<br><strong>Noé Mejía.</strong></div>
+    </article>
+    <div class="actions">
+      <button class="action" id="again" type="button">Repetir</button>
+      <button class="action share" id="share" type="button">Compartir</button>
+    </div>
+    <p class="celebrate-hint">Toca el cielo y sigue celebrando.</p>
+  </section>
+  <footer>Noé Mejía</footer>
 </main>
-<audio id="music" loop preload="auto" src="latidos.mp3"></audio>
-<script src="app.js" defer></script>
+<div class="toast" role="status" id="toast"></div>
+<audio id="music" preload="auto" loop src="latidos.mp3"></audio>
+<script src="app.js?v=2" defer></script>
 </body>
 </html>
