@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#061332">
+<meta name="description" content="Un pequeño viaje para despedir el año y recibir el 2027 con buenas vibras. Un regalo de Noé.">
+<meta property="og:title" content="LATIDOS · Feliz 2027">
+<meta property="og:description" content="Un pequeño viaje de Año Nuevo. Un regalo para ti, de Noé.">
+<title>LATIDOS · 2027</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="experience" id="experience">
+  <div class="scene" id="scene" aria-hidden="true"></div>
+  <div class="scene-shade" aria-hidden="true"></div>
+  <canvas id="ambient" aria-hidden="true"></canvas>
+  <div class="topbar">
+    <button class="icon-btn" id="home" aria-label="Volver al sendero" hidden><span aria-hidden="true">‹</span></button>
+    <div class="progress" id="progress" aria-label="Progreso" hidden></div>
+    <button class="icon-btn audio" id="sound" aria-label="Silenciar audio" title="Audio"><span id="soundGlyph" aria-hidden="true">♪</span></button>
+  </div>
+  <section id="screen" class="screen" aria-live="polite"></section>
+  <canvas id="effects" aria-hidden="true"></canvas>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <footer id="footer">Hecho con el corazón · NoahLabs</footer>
+</main>
+<audio id="music" loop preload="auto" src="latidos.mp3"></audio>
+<script src="app.js" defer></script>
+</body>
+</html>
