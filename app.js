@@ -30,7 +30,7 @@ function thump(freq,dur,amp,at=audio?.currentTime||0){
 function beat(){
  beatAt=performance.now();
  if(enabled&&audio&&master){const t=audio.currentTime;thump(88,.24,.68,t);thump(68,.19,.53,t+.19);}
- if(enabled&&stage==="intro")vibration([28,65,20]);
+ if(activated&&(stage==="intro"||stage==="charging"))vibration([65,125,45]);
 }
 function beatLoop(){clearInterval(beatTimer);if(stage==="intro"){beat();beatTimer=setInterval(beat,1160);}}
 function playMusic(){if(!enabled)return;music.volume=.60;music.play().catch(()=>{});}
@@ -100,8 +100,8 @@ function explode(){
  $("heart").classList.add("bursting");$("hint").textContent="¡Que comience la celebración!";
  for(let i=0;i<palette.length;i++)spark(x,y,palette[i],reduced?12:85,random(5,12),115);
  confetti(x,y);noise(.9,.4);thump(110,.5,.4);vibration([70,50,55,50,35]);playMusic();
- for(let i=0;i<7;i++)setTimeout(()=>{if(stage==="exploding"||stage==="letter")launch(random(w*.07,w*.93),random(h*.08,h*.6));},i*130);
- transitionTimer=setTimeout(showLetter,reduced?150:820);
+ for(let i=0;i<7;i++)setTimeout(()=>{if(stage==="exploding"||stage==="letter")launch(random(w*.07,w*.93),random(h*.08,h*.6));},i*210);
+ transitionTimer=setTimeout(showLetter,reduced?2200:3600);
 }
 $("heart").onclick=()=>{if(stage!=="intro")return;stage="charging";clearInterval(beatTimer);
  if(!activated){activate();beat();$("hint").textContent="¡Un último latido!";transitionTimer=setTimeout(explode,850);}
