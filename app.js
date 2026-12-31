@@ -79,7 +79,7 @@ function launch(x,y,audible=false){
  if(audible){noise(.5,.18);thump(112,.35,.20);vibration(16);}
 }
 function animate(t){
- ctx.clearRect(0,0,w,h);heartFrame(t);
+ ctx.clearRect(0,0,w,h);if(stage==="closed")return;heartFrame(t);
  for(const d of dust){d.y-=d.v;if(d.y<-5){d.y=h+5;d.x=Math.random()*w;}ctx.globalAlpha=d.o*(.5+.5*Math.sin(t*.0017+d.phase));ctx.fillStyle="#ffdd99";ctx.shadowColor="#ffb63c";ctx.shadowBlur=d.r*5;ctx.beginPath();ctx.arc(d.x+Math.sin(t*.0007+d.phase)*10,d.y,d.r,0,7);ctx.fill();}
  ctx.globalAlpha=1;
  const next=[];for(const r of rockets){r.age++;r.trail.push([r.x,r.y]);if(r.trail.length>19)r.trail.shift();r.x+=(r.tx-r.x)*.1;r.y+=(r.ty-r.y)*.1;ctx.strokeStyle=r.col;ctx.shadowBlur=13;ctx.shadowColor=r.col;ctx.lineWidth=1.5;ctx.beginPath();r.trail.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.lineTo(r.x,r.y);ctx.stroke();if(r.age>36||Math.hypot(r.x-r.tx,r.y-r.ty)<9){spark(r.tx,r.ty,r.col,100,8.5,95);spark(r.tx,r.ty,"#fff3c2",25,5,65);if(enabled)noise(.38,.12)}else next.push(r);}
@@ -108,8 +108,16 @@ $("heart").onclick=()=>{if(stage!=="intro")return;stage="charging";clearInterval
  else{initAudio();beat();transitionTimer=setTimeout(explode,enabled?380:80);}
 };
 $("again").onclick=()=>{clearTimeout(transitionTimer);clearInterval(autoTimer);clearInterval(beatTimer);part=[];rockets=[];stage="intro";music.pause();music.currentTime=0;$("closing").hidden=true;$("intro").hidden=false;$("heart").classList.remove("bursting");$("hint").textContent="Toca el corazón";document.body.classList.remove("celebrating");size();if(enabled){initAudio();beatLoop();}};
+$("close").onclick=()=>{
+ stage="closed";clearTimeout(transitionTimer);clearInterval(autoTimer);clearInterval(beatTimer);clearTimeout(toastTimer);
+ part=[];rockets=[];enabled=false;music.pause();music.currentTime=0;if(master)master.gain.value=0;
+ vibration(0);$("toast").classList.remove("show");$("closing").hidden=true;$("intro").hidden=true;$("sound").hidden=true;
+ $("finished").hidden=false;document.body.classList.remove("celebrating");ctx.clearRect(0,0,w,h);
+ // A tab opened by the user generally cannot be closed by a web page.
+ try{window.close();}catch(_){}
+};
 function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),1800);}
-$("share").onclick=async()=>{const data={title:"LATIDOS 2027",text:"Un regalo de Año Nuevo, de corazón a corazón. ¡Feliz 2027!",url:location.href.split("#")[0]};try{if(navigator.share)await navigator.share(data);else if(navigator.clipboard){await navigator.clipboard.writeText(data.url);toast("¡Enlace copiado!");}else toast("Comparte la dirección del navegador.");}catch(e){if(e.name!=="AbortError")toast("Copia la dirección del navegador para compartir.");}};
+$("share").onclick=async()=>{const data={title:"LATIDOS 2027",text:"Un regalo de Año Nuevo, de corazón a corazón. ¡Feliz 2027!",url:"https://noahlab2026.github.io/latidos-2027/?v=3"};try{if(navigator.share)await navigator.share(data);else if(navigator.clipboard){await navigator.clipboard.writeText(data.url);toast("¡Enlace copiado!");}else toast("Comparte la dirección del navegador.");}catch(e){if(e.name!=="AbortError")toast("Copia la dirección del navegador para compartir.");}};
 document.addEventListener("click",e=>{if(stage==="letter"&&!e.target.closest("button"))launch(e.clientX,e.clientY,true);});
 document.addEventListener("visibilitychange",()=>{if(document.hidden){music.pause();clearInterval(beatTimer);}else if(enabled){initAudio();if(stage==="intro")beatLoop();else if(stage==="letter")playMusic();}});
 })();

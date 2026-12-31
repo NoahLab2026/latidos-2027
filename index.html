@@ -5,12 +5,24 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#07142d">
 <meta name="description" content="Un pequeño latido para recibir el 2027. Un regalo de Noé Mejía.">
-<meta property="og:title" content="LATIDOS · Feliz 2027">
+<meta property="og:title" content="LATIDOS · ¡Feliz Año Nuevo 2027!">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_SV">
+<meta property="og:url" content="https://noahlab2026.github.io/latidos-2027/?v=3">
 <meta property="og:description" content="Un pequeño regalo de Año Nuevo, de corazón a corazón. Con aprecio, Noé Mejía.">
-<meta property="og:image" content="https://noahlab2026.github.io/latidos-2027/paisaje.webp">
+<meta property="og:image" content="https://noahlab2026.github.io/latidos-2027/portada-2027.jpg">
+<meta property="og:image:secure_url" content="https://noahlab2026.github.io/latidos-2027/portada-2027.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LATIDOS 2027. Feliz Año Nuevo, de Noé Mejía.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LATIDOS · ¡Feliz Año Nuevo 2027!">
+<meta name="twitter:description" content="Un pequeño regalo de Año Nuevo, de corazón a corazón.">
+<meta name="twitter:image" content="https://noahlab2026.github.io/latidos-2027/portada-2027.jpg">
 <title>LATIDOS · 2027 · Noé Mejía</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <div class="scene" aria-hidden="true"></div>
@@ -43,13 +55,19 @@
     <div class="actions">
       <button class="action" id="again" type="button">Repetir</button>
       <button class="action share" id="share" type="button">Compartir</button>
+      <button class="action close" id="close" type="button">Cerrar</button>
     </div>
     <p class="celebrate-hint">Toca el cielo y sigue celebrando.</p>
+  </section>
+  <section class="finished" id="finished" aria-label="Experiencia finalizada" hidden>
+    <div class="finished-heart" aria-hidden="true">♡</div>
+    <h2>¡Feliz 2027!</h2>
+    <p>Ya puedes cerrar esta pestaña.</p>
   </section>
   <footer>Noé Mejía</footer>
 </main>
 <div class="toast" role="status" id="toast"></div>
 <audio id="music" preload="auto" loop src="latidos.mp3"></audio>
-<script src="app.js?v=2" defer></script>
+<script src="app.js?v=3" defer></script>
 </body>
 </html>
